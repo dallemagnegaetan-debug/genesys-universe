@@ -14,14 +14,14 @@ Système **non officiel** pour Foundry VTT V14, en français.
 - Jet de compétence depuis la fiche et jets d'armes ou de pouvoirs.
 
 ## Installation
-L'installation à distance utilisera le fichier `system.json` à la racine du dépôt, après publication de l'archive `dist/genesys-universe-v0.1.0.zip`.
+Installer avec **Install System → Manifest URL** dans Foundry. La version 0.1.0 est un prototype non testé dans l'interface Foundry. Le ZIP est publié dans `dist/genesys-universe-v0.1.0.zip`.
 
 Manifeste prévu :
 ```
 https://raw.githubusercontent.com/dallemagnegaetan-debug/genesys-universe/main/system.json
 ```
 
-Sans archive de distribution correctement publiée, **ce manifeste n'est pas encore installable**.
+La distribution ZIP est construite automatiquement par GitHub Actions et publiée dans `dist/`. Le manifeste ci-dessus pointe vers ce paquet.
 
 ## Tester
 Sur un monde de test Foundry V14 : créer un personnage, modifier ses compétences, lancer un jet et dépenser les symboles dans le chat. Créer un rival, le cibler et tester l'application de dégâts, puis vérifier les droits multijoueurs.
@@ -37,3 +37,6 @@ Tests de logique pure : `node --test tests/dice.test.mjs`.
 - Contenus et mécaniques inspirés de Genesys ; aucun texte intégral ni illustration sous droits distribué.
 
 Ce dépôt est indépendant des projets Shadowrun existants.
+
+## Publication vérifiée
+Le workflow GitHub Actions **Build Foundry package** vérifie la syntaxe du système et exécute les 6 tests unitaires avant de construire et publier le ZIP. Première exécution : tests et empaquetage réussis. Cette vérification ne remplace pas un test manuel dans Foundry V14.
