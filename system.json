@@ -1,0 +1,20 @@
+{
+  "id": "genesys-universe",
+  "title": "Genesys Universe",
+  "description": "Système Genesys narratif non officiel en français — prototype alpha",
+  "version": "0.1.0",
+  "compatibility": {"minimum": "14"},
+  "authors": [{"name": "Genesys Universe Community"}],
+  "url": "https://github.com/dallemagnegaetan-debug/genesys-universe",
+  "manifest": "https://raw.githubusercontent.com/dallemagnegaetan-debug/genesys-universe/main/system.json",
+  "download": "https://raw.githubusercontent.com/dallemagnegaetan-debug/genesys-universe/main/dist/genesys-universe-v0.1.0.zip",
+  "esmodules": ["scripts/main.mjs"],
+  "styles": ["styles/main.css"],
+  "documentTypes": {
+    "Actor": {"personnage": {}, "rival": {}, "nemesis": {}},
+    "Item": {"arme": {}, "talent": {}, "pouvoir": {}, "equipement": {}}
+  },
+  "primaryTokenAttribute": "blessures",
+  "secondaryTokenAttribute": "stress",
+  "languages": [{"lang": "fr", "name": "Français", "path": "lang/fr.json"}]
+}
