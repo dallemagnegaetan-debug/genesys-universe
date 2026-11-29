@@ -1,1 +1,53 @@
 .gu .window-content{background:#15232d;color:#e5edf0;overflow:auto}.gu-body{padding:12px;display:flex;flex-direction:column;gap:12px}.gu-body input,.gu-body select,.gu-body textarea,.gu-dialog input,.gu-dialog select{color:inherit;background:#253846;border:1px solid #536a78;border-radius:4px;padding:4px;min-width:0;width:100%}.gu-body select option{background:#253846;color:white}.gu-header{display:grid;grid-template-columns:90px 1fr;gap:14px;align-items:center}.gu-header img{width:90px;height:100px;object-fit:cover;border:1px solid #7bb6c5}.gu-header label{color:#8ed1dc;letter-spacing:2px}.gu-header input[name=name]{font-size:23px;height:38px;margin:6px 0}.gu-grid{display:grid;gap:8px}.gu-grid.six{grid-template-columns:repeat(6,1fr)}.gu-grid.three{grid-template-columns:repeat(3,1fr)}.gu-grid.two{grid-template-columns:repeat(2,1fr)}.gu-grid label{display:flex;flex-direction:column;gap:4px;font-size:12px}.gu-pair{display:flex;align-items:center;gap:5px}.gu-body h3{border-bottom:1px solid #587482;color:#8ed1dc;margin:5px 0;display:flex;justify-content:space-between;align-items:center}.gu-body button{background:#294958;color:#eef8fa;border:1px solid #628491;width:auto;min-height:26px;padding:3px 8px}.gu-skills{display:grid;gap:4px}.gu-skill{display:grid;grid-template-columns:2fr 1.2fr 48px 45px 48px 28px;gap:5px;align-items:center}.gu-skill label{display:flex;align-items:center}.gu-skill input[type=checkbox]{width:15px}.gu-buttons,.gu-itemrow{display:flex;gap:6px;align-items:center}.gu-itemrow b{flex:1}.gu-dialog label{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px}.gu-dialog input,.gu-dialog select{width:110px}.gu-chat h3,.gu-chat h4{margin:6px 0}.gu-dice,.gu-symbols{display:flex;flex-wrap:wrap;gap:4px}.gu-dice .die{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;padding:3px;border-radius:5px;color:white;font-weight:bold}.die.ability{background:#397c45}.die.proficiency{background:#a67a00}.die.difficulty{background:#8051a5}.die.challenge{background:#a43b45}.die.boost{background:#327eab}.die.setback{background:#30343b}.gu-symbols span{padding:3px 5px;border:1px solid #888;border-radius:4px}.gu-options button{display:block;width:100%;text-align:left;white-space:normal;margin:3px 0;font-size:12px}.gu-chat small{display:block;margin-top:8px;opacity:.8}
+
+/* Universe dossier — 0.2 */
+.gu.gu-sheet .window-content{background:#17191d;color:#eee8db;padding:0;overflow:auto}
+.gu-redesign{--gold:#c7a46a;--line:#393b40;--panel:#22252a;gap:14px;padding:20px;font-family:system-ui,sans-serif}
+.gu-redesign input,.gu-redesign select,.gu-redesign textarea{background:#1b1e22;border:1px solid transparent;color:#eee8db;border-radius:4px;box-shadow:none}
+.gu-redesign input:hover,.gu-redesign select:hover,.gu-redesign textarea:hover,.gu-redesign input:focus,.gu-redesign select:focus{border-color:var(--gold)}
+.gu-redesign input::placeholder{color:#898985}
+.gu-redesign button{background:#292c30;border:1px solid #494741;color:#e9dfcb;border-radius:4px}
+.gu-redesign button:hover{border-color:var(--gold);color:#fff3d4}
+.gu-hero{display:grid;grid-template-columns:118px minmax(0,1fr);gap:18px;padding:15px;background:linear-gradient(115deg,#30302c,#22252a 60%,#1d2025);border:1px solid #49443a;border-radius:8px}
+.gu-redesign .gu-portrait{position:relative;padding:0;overflow:hidden;height:145px;border:1px solid var(--gold);background:#131619}
+.gu-portrait img{width:100%;height:100%;object-fit:cover;border:0}
+.gu-portrait span{position:absolute;bottom:0;left:0;right:0;font-size:10px;background:#151515dd;padding:5px}
+.gu-identity{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.gu-kicker{font-size:11px;letter-spacing:4px;font-weight:700;color:var(--gold)}
+.gu-kicker span{font-size:8px}
+.gu-redesign .gu-name{font-family:Georgia,serif;font-size:32px;font-weight:700;height:46px;background:transparent;border-bottom:1px solid #60533c;border-radius:0;padding:0}
+.gu-identity label{font-size:10px;letter-spacing:1px;color:#b9a98b}
+.gu-identity label input{font-size:13px;letter-spacing:0}
+.gu-attributes label{align-items:center;background:linear-gradient(180deg,#292c31,#202226);border:1px solid #45423c;border-top:2px solid var(--gold);padding:10px 4px;border-radius:5px;gap:7px}
+.gu-attributes label span{font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:#c7bca6}
+.gu-attributes input{width:52px;height:52px;text-align:center;border-radius:50%;border:1px solid #8e7853;font-family:Georgia,serif;font-size:29px;font-weight:bold;background:#17191d;appearance:textfield}
+.gu-redesign input[type=number]::-webkit-inner-spin-button,.gu-redesign input[type=number]::-webkit-outer-spin-button{appearance:none;margin:0}
+.gu-vitals{display:grid;grid-template-columns:1.55fr 1.55fr repeat(4,1fr);gap:7px}
+.gu-vitals>label,.gu-meter{min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:8px 4px;font-size:10px;color:#bfb8aa;text-align:center}
+.gu-vitals input{font-size:20px;text-align:center;font-weight:650;height:31px;background:transparent;padding:0}
+.gu-meter .gu-pair{width:100%;justify-content:center}.gu-meter .gu-pair input{width:37px}
+.gu-meter progress{width:90%;height:5px;accent-color:#c66d67}.gu-meter.strain progress{accent-color:#79a6c6}
+.gu-tabs{display:flex;gap:3px;border-bottom:1px solid #68583d;padding-bottom:0}
+.gu-redesign .gu-tabs button{flex:1;background:transparent;border:0;border-bottom:3px solid transparent;border-radius:0;font-size:12px;padding:10px 4px;color:#aaa9a5}
+.gu-redesign .gu-tabs button.active{border-bottom-color:var(--gold);color:#f2d9a5;background:#292722}
+.gu-panel[hidden]{display:none!important}.gu-panel{min-width:0}
+.gu-redesign h3{font-family:Georgia,serif;font-size:21px;color:#e3c994;border:0;margin:0 0 10px}
+.gu-redesign .gu-skill{grid-template-columns:minmax(125px,2fr) minmax(85px,1.1fr) 43px 24px minmax(90px,1.2fr) 25px;gap:6px;padding:4px 7px;border-bottom:1px solid #34363b;min-height:36px}
+.gu-redesign .gu-skill:nth-child(even){background:#22252a}
+.gu-redesign .gu-skill input,.gu-redesign .gu-skill select{background:transparent;font-size:12px}
+.gu-redesign .gu-skill input[type=number]{text-align:center}
+.gu-redesign .gu-skill input[type=checkbox]{width:15px;height:15px;accent-color:var(--gold)}
+.gu-redesign .gu-tablehead{font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:#b2a68e;min-height:25px}
+.gu-redesign .gu-pool{display:flex;align-items:center;gap:3px;justify-content:flex-start;flex-wrap:wrap;min-height:29px;background:#171a1d}
+.gu-pool span{margin-left:auto;color:var(--gold);font-size:10px}
+.gu-die{display:inline-block;width:15px;height:15px;flex-shrink:0;background:#6caa78;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.gu-die.proficiency{background:#e2ba55;clip-path:polygon(50% 0,90% 20%,100% 65%,75% 100%,25% 100%,0 65%,10% 20%)}
+.gu-redesign .gu-delete{background:transparent;border:0;color:#a89c91}
+.gu-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.gu-itemcard{padding:14px;border:1px solid #45423c;border-left:3px solid var(--gold);background:var(--panel);border-radius:5px;min-width:0}
+.gu-cardtag{text-transform:uppercase;font-size:10px;letter-spacing:2px;color:var(--gold)}
+.gu-itemcard h4{font-family:Georgia,serif;font-size:19px;color:#eee1c5;margin:8px 0}
+.gu-itemcard p{font-size:12px;color:#bcbab4;white-space:pre-wrap;overflow-wrap:anywhere;max-height:100px;overflow:auto}
+.gu-cardactions{display:flex;gap:5px;flex-wrap:wrap}.gu-empty{grid-column:1/-1;color:#aaa49a;padding:25px;text-align:center}
+.gu-redesign textarea{padding:12px;line-height:1.6}
+@media(max-width:650px){.gu-redesign{padding:10px}.gu-hero{grid-template-columns:85px 1fr}.gu-redesign .gu-portrait{height:110px}.gu-vitals{grid-template-columns:repeat(3,1fr)}.gu-tabs{flex-wrap:wrap}.gu-attributes label span{font-size:9px}.gu-attributes input{width:40px;height:40px;font-size:22px}}
