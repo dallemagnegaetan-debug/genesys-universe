@@ -1,8 +1,8 @@
 {
   "id": "genesys-universe",
   "title": "Genesys Universe",
-  "description": "Système Genesys narratif non officiel en français — prototype alpha — compatibilité V14 déclarée pour essai, non validée en jeu",
-  "version": "0.1.1",
+  "description": "Genesys Universe — système narratif non officiel en français, prototype avec interface dossier",
+  "version": "0.2.0",
   "compatibility": {
     "minimum": "14",
     "verified": "14.370",
