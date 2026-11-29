@@ -55,20 +55,25 @@ Hooks.once("init",()=>{
     static PARTS={main:{template:"systems/genesys-universe/templates/actor.hbs"}};
     async _prepareContext(){
       const a=this.document,s=a.system;
-      return {actor:a,s,editable:this.isEditable,
+      const groups=[["combat","Combat","arme"],["talents","Talents","talent"],["powers","Pouvoirs","pouvoir"],["inventory","Inventaire","equipement"]].map(([id,label,type])=>({id,label,type,items:a.items.contents.filter(it=>it.type===type).map(it=>({id:it.id,name:it.name,type:it.type,roll:["arme","pouvoir"].includes(it.type),summary:it.type==="arme"?"Dégâts "+it.system.degats+" · Critique "+it.system.critique+" · "+it.system.portee:it.system.description||it.system.activation}))}));
+      return {actor:a,s,editable:this.isEditable,groups,tabs:[{id:"skills",label:"Compétences"},...groups,{id:"bio",label:"Historique"}],
         chars:Object.entries(NAMES).map(([key,label])=>({key,label,value:s.caracteristiques[key]})),
-        skills:s.competences.map((sk,i)=>({...sk,i,choices:Object.entries(NAMES).map(([key,label])=>({key,label,selected:key===sk.car}))})),
+        skills:s.competences.map((sk,i)=>({...sk,i,dice:[...Array(Math.min(s.caracteristiques[sk.car]??2,sk.rang)).fill("proficiency"),...Array(Math.abs((s.caracteristiques[sk.car]??2)-sk.rang)).fill("ability")],choices:Object.entries(NAMES).map(([key,label])=>({key,label,selected:key===sk.car}))})),
         items:a.items.contents.map(it=>({id:it.id,name:it.name,type:it.type,s:it.system,roll:["arme","pouvoir"].includes(it.type)}))
       };
     }
     _onRender(...args){
       super._onRender(...args);
+      const showTab=(id)=>{this._guTab=id;this.element.querySelectorAll("[data-panel]").forEach(p=>p.hidden=p.dataset.panel!==id);this.element.querySelectorAll("[data-tab]").forEach(b=>{b.classList.toggle("active",b.dataset.tab===id);b.setAttribute("aria-selected",String(b.dataset.tab===id));});};
+      this.element.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
+      showTab(this._guTab||"skills");
       this.element.querySelectorAll("[data-gu]").forEach(el=>el.addEventListener("click",async ev=>{
         ev.preventDefault();
         const a=this.document,{gu,index,id,type}=el.dataset;
         if(gu==="roll")return rollDialog(a,a.system.competences[Number(index)]);
         if(gu==="itemroll")return rollDialog(a,null,a.items.get(id));
         if(!this.isEditable)return;
+        if(gu==="portrait"){const Picker=foundry.applications.apps.FilePicker.implementation;return new Picker({type:"image",current:a.img,callback:path=>a.update({img:path})}).browse();}
         if(gu==="addskill")return a.update({"system.competences":[...clones(a.system.competences),{nom:"Nouvelle compétence",car:"agi",rang:0,carriere:false}]});
         if(gu==="delskill")return a.update({"system.competences":a.system.competences.filter((_,i)=>i!==Number(index))});
         if(gu==="additem")return a.createEmbeddedDocuments("Item",[{name:"Nouveau "+type,type}]);
